@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 import pandas as pd
 
 from config import DATABASE_PATH
@@ -6,7 +7,7 @@ from config import DATABASE_PATH
 
 def warehouse_query(query, params=()):
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+      with closing(sqlite3.connect(DATABASE_PATH)) as conn:
 
         return pd.read_sql_query(
             query,

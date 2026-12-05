@@ -1,6 +1,7 @@
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 
 from config import DATABASE_PATH
 
@@ -18,7 +19,7 @@ def fingerprint_warehouse():
 
     fingerprints = {}
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn:
 
         for table, keys in TABLE_KEYS.items():
 
