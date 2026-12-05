@@ -1,0 +1,52 @@
+{
+    "analysis_period": {
+        "start_date": "2017-01-01",
+        "end_date": "2018-08-31",
+        "reason": "Exclude sparse initial months and the abrupt decline in September and October 2018."
+    },
+    "fact_grain": {
+        "description": "One purchased order item",
+        "primary_key": [
+            "order_id",
+            "order_item_id"
+        ]
+    },
+    "revenue": {
+        "source_column": "price",
+        "currency": "BRL",
+        "exclude_freight": true,
+        "exclude_payments": true
+    },
+    "orders": {
+        "accepted_analysis_statuses": [
+            "delivered"
+        ],
+        "aggregation": "distinct_order_id"
+    },
+    "holidays": {
+        "primary_definition": "global equals true and types contains Public",
+        "regional_holidays": {
+            "enabled": true,
+            "match_customer_state": true
+        },
+        "carnival": {
+            "national_public_holiday": false,
+            "separate_indicator": true,
+            "sensitivity_analysis": true
+        }
+    },
+    "aggregation": {
+        "include_zero_sales_days": true,
+        "compare_daily_averages": true,
+        "report_calendar_day_counts": true
+    },
+    "missing_categories": {
+        "fallback_to_original_name": true,
+        "unknown_label": "Unknown"
+    },
+    "data_quality": {
+        "quarantine_invalid_rows": true,
+        "record_exclusion_reasons": true,
+        "validate_join_cardinality": true
+    }
+}

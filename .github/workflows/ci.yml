@@ -1,0 +1,64 @@
+name: DSC620 Data Pipeline CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  pipeline-validation:
+
+    name: Test Data Engineering Pipeline
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Verify dependency consistency
+        run: |
+          python -m pip check
+
+      - name: Compile Python modules
+        run: |
+          python -m compileall -q src dashboard tests run_pipeline.py config.py
+
+      - name: Create evidence directory
+        run: |
+          mkdir -p docs/evidence/ci
+
+      - name: Run unit and integration tests
+        run: |
+          python -m pytest tests/ -v \
+            --junitxml=docs/evidence/ci/ci_test_results.xml
+
+      - name: Verify pipeline command
+        run: |
+          python run_pipeline.py --help
+
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsc620-ci-test-evidence
+          path: docs/evidence/ci/
+          retention-days: 30

@@ -1,0 +1,6 @@
+feedback_id,instructor_feedback,implementation,evidence,status
+F01,Do not join payments to items.,Payments excluded; item price used as revenue; many-to-one join validation.,join_cardinality_audit.csv,IMPLEMENTED
+F02,Compare daily averages and show holiday sample sizes.,"Complete daily calendar, daily revenue and distinct order averages, calendar-day counts.",warehouse_holiday_comparison.csv,IMPLEMENTED
+F03,Trim incomplete months.,Fixed analytical period: 2017-01-01 to 2018-08-31; excluded rows reconciled.,monthly_coverage_audit.csv; business_exclusions.csv,IMPLEMENTED
+F04,"National holidays, Sao Paulo matching and Carnival decision.",National public holidays used for primary analysis; regional applicability retained; Carnival separately flagged.,regional_holiday_validation.csv; warehouse_carnival_sensitivity.csv,IMPLEMENTED
+F05,"Automated downloads, credentials protection and attachments.",KaggleHub and Requests extraction; .env excluded; extraction evidence ZIP generated.,extraction_manifest.json; DSC620_Extraction_Evidence.zip,IMPLEMENTED — FINAL ATTACHMENT CHECK REQUIRED

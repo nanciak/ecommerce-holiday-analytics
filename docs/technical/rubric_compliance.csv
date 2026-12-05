@@ -1,0 +1,12 @@
+grading_component,available_points,implementation_evidence,status
+Proposal,5,Approved proposal and extraction evidence,COMPLETED
+Extraction,15,"Two source types, automated extraction, raw preservation and SHA-256 manifests",IMPLEMENTED
+Transformation,12,"Six staging tables, six validated joins and documented business rules",IMPLEMENTED
+Data Quality,8,"15/15 production quality tests, quarantine and reconciliation",VERIFIED
+Warehouse,10,"SQLite star schema, three dimensions, constraints and idempotency",VERIFIED
+Dashboard,5,"Four interactive charts, KPI cards and four interactive filters",BROWSER VERIFICATION PENDING
+Engineering,5,"One-command execution, logging, README and 28/28 automated tests",CLEAN ENVIRONMENT VERIFICATION PENDING
+Report,15,Professional 6-8 page report,PENDING
+Presentation,15,10-minute presentation and demonstration,PENDING
+Questions,10,Individual understanding and project defense,PENDING
+CI Bonus,5,GitHub Actions with unit and integration tests,LOCAL PASS - REMOTE VERIFICATION PENDING

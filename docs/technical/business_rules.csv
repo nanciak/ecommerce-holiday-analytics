@@ -1,0 +1,17 @@
+rule_id,rule_name,description
+BR01,Revenue,"Revenue equals item price in BRL, excluding freight and payments."
+BR02,Fact grain,Each fact row represents one delivered order item.
+BR03,Analytical period,Include purchases from 2017-01-01 through 2018-08-31.
+BR04,Order eligibility,Include only orders whose final status is delivered.
+BR05,Order volume,Count distinct order IDs rather than item rows.
+BR06,National holidays,"Use global holidays classified as Public, excluding Carnival."
+BR07,Regional holidays,Match regional applicability using purchase date and customer state.
+BR08,Carnival,Flag Carnival separately and evaluate exclusion sensitivity.
+BR09,Daily averages,Divide sales or orders by eligible calendar days.
+BR10,Zero-sales days,Include eligible calendar dates without matching sales.
+BR11,Missing categories,Preserve valid items using Portuguese or Unknown fallback categories.
+BR12,Join integrity,Require many-to-one relationships and unchanged join row counts.
+BR13,Quarantine,Set invalid records aside with explicit rejection reasons.
+BR14,Monetary precision,Store warehouse monetary values in integer centavos.
+BR15,Idempotency,Rebuild the warehouse deterministically for identical inputs.
+BR16,Interpretation,Report descriptive associations without claiming holiday causality.

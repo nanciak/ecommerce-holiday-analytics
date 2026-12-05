@@ -1,0 +1,35 @@
+table,column,data_type,primary_key,not_null,foreign_key,default_value,description
+DimDate,date_key,INTEGER,True,True,,,Integer date identifier in YYYYMMDD format.
+DimDate,date,TEXT,False,True,,,Calendar date of order purchase.
+DimDate,year,INTEGER,False,True,,,Calendar year.
+DimDate,month,INTEGER,False,True,,,Calendar month number.
+DimDate,month_name,TEXT,False,True,,,Calendar month name.
+DimDate,year_month,TEXT,False,True,,,Monthly reporting period.
+DimDate,day_of_month,INTEGER,False,True,,,Day number within the month.
+DimDate,weekday,TEXT,False,True,,,Day of the week.
+DimDate,is_weekend,INTEGER,False,True,,,Weekend indicator.
+DimDate,is_national_holiday,INTEGER,False,True,,,National public holiday indicator.
+DimDate,national_holiday_name,TEXT,False,False,,,Names of national holidays on this date.
+DimDate,is_carnival,INTEGER,False,True,,,Separately identified Carnival indicator.
+DimDate,holiday_group,TEXT,False,True,,,Primary national-public-holiday classification.
+DimProduct,product_key,INTEGER,True,True,,,Deterministic product surrogate key.
+DimProduct,product_id,TEXT,False,True,,,Original Olist product identifier.
+DimProduct,product_category,TEXT,False,True,,,Standardized analytical product category.
+DimProduct,original_category,TEXT,False,True,,,Original Portuguese category or fallback.
+DimProduct,category_missing,INTEGER,False,True,,,Original category missingness indicator.
+DimRegion,region_key,INTEGER,True,True,,,Deterministic region surrogate key.
+DimRegion,state_code,TEXT,False,True,,,Brazilian customer state code.
+DimRegion,state_name,TEXT,False,True,,,Brazilian state name.
+FactOrderItem,order_id,TEXT,True,True,,,Original Olist order identifier.
+FactOrderItem,order_item_id,INTEGER,True,True,,,Item sequence identifier within an order.
+FactOrderItem,date_key,INTEGER,False,True,DimDate.date_key,,Integer date identifier in YYYYMMDD format.
+FactOrderItem,product_key,INTEGER,False,True,DimProduct.product_key,,Deterministic product surrogate key.
+FactOrderItem,region_key,INTEGER,False,True,DimRegion.region_key,,Deterministic region surrogate key.
+FactOrderItem,item_revenue_cents,INTEGER,False,True,,,"Item price in BRL centavos, excluding freight."
+FactOrderItem,freight_cents,INTEGER,False,True,,,"Freight charge in centavos, excluded from revenue."
+FactOrderItem,is_regional_holiday,INTEGER,False,True,,,Applicable regional public holiday indicator.
+FactOrderItem,regional_holiday_name,TEXT,False,False,,,Applicable regional holiday name.
+Quarantine,quarantine_id,INTEGER,True,True,,,Quarantine record identifier.
+Quarantine,source,TEXT,False,True,,,Source or transformation stage of invalid record.
+Quarantine,reason,TEXT,False,True,,,Explicit reason for quarantine.
+Quarantine,record,TEXT,False,True,,,Serialized representation of rejected record.
