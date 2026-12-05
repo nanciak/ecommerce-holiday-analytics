@@ -191,9 +191,25 @@ To reuse previously extracted and verified raw data:
 The reuse mode avoids unnecessary external requests
 and supports reproducibility testing.
 
-If Kaggle authentication is required, configure
-credentials using the authentication mechanism
-supported by KaggleHub.
+### Kaggle credentials (required for the first run)
+
+The Olist files are downloaded from Kaggle, which needs
+a free Kaggle account and API token:
+
+1. Sign in at https://www.kaggle.com, open
+   *Settings → API → Create New Token*.
+2. Copy the example file:
+
+        cp .env.example .env
+
+   (Windows PowerShell: `Copy-Item .env.example .env`)
+3. Open `.env` and fill in the two values:
+
+        KAGGLE_USERNAME=your_kaggle_username
+        KAGGLE_KEY=your_kaggle_api_key
+
+The pipeline loads `.env` automatically. The Nager.Date
+holiday API needs no key.
 
 Never commit credentials or the .env file.
 
@@ -271,10 +287,15 @@ The workflow installs dependencies, checks Python
 syntax, executes automated tests and publishes
 test evidence.
 
-Local automated testing has passed.
+Local automated testing has passed, and the remote
+GitHub Actions workflow has been verified:
 
-Remote workflow execution must be verified in
-the GitHub repository Actions tab.
+| Item | Value |
+|---|---|
+| Workflow | DSC620 Data Pipeline CI |
+| Verified run ID | 47542966724 |
+| Commit | 540d8f783a657e295616fbb1bef39eed0ac75cce |
+| Result | All 28 tests passed, all steps successful |
 
 Additional documentation:
 
@@ -324,6 +345,22 @@ to other calendar days.
 
 These findings describe observed differences
 and do not establish that holidays caused them.
+
+### Statistical Validation
+
+| Check | Result |
+|---|---|
+| Mann-Whitney U, daily revenue | p = 0.032 (significant at 5%) |
+| Mann-Whitney U, daily orders | p = 0.031 (significant at 5%) |
+| Bootstrap 95% CI, revenue difference per day | BRL -10,430 to -1,889 |
+| Holidays falling on weekends | 23.5% vs 28.6% for other days |
+| Regression with weekday and month controls | about -55%, p = 0.060 (95% CI -80% to +3%) |
+
+The holiday drop is statistically significant in the
+direct comparison and is not explained by weekends.
+After controlling for weekday and month it remains
+negative but only marginally significant, because only
+17 holiday days are observed.
 
 ## 15. Data Quality and Reliability
 
@@ -411,13 +448,19 @@ expected to change between runs.
 - Freight charges are excluded from revenue.
 - The retained period has a partial final-day boundary.
 - Weekday patterns, seasonality and long-term trends
-  may influence holiday comparisons.
+  may influence holiday comparisons; a regression with
+  weekday and month controls was used to check this,
+  but 17 holiday days limit its precision.
 - Descriptive associations cannot establish causality.
 
 ## 20. AI Assistance Disclosure
 
 ChatGPT assisted with code drafting, debugging,
 test development, documentation and visualization.
+
+Claude (Anthropic) assisted with the statistical
+validation cell, notebook organization, Git
+synchronization fixes and README updates.
 
 The author is responsible for reviewing the code,
 verifying execution results, documenting modifications
