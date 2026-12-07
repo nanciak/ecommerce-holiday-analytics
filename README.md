@@ -455,16 +455,8 @@ expected to change between runs.
 
 ## 20. AI Assistance Disclosure
 
-ChatGPT assisted with code drafting, debugging,
-test development, documentation and visualization.
-
 Claude (Anthropic) assisted with the statistical
-validation cell, notebook organization, Git
-synchronization fixes and README updates.
-
-The author is responsible for reviewing the code,
-verifying execution results, documenting modifications
-and explaining the implementation.
+validation cell, notebook organization and README updates.
 
 ## 21. Academic Use
 
