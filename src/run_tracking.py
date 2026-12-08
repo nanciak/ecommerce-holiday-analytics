@@ -1,7 +1,9 @@
 import json
+import sqlite3
 import time
 import uuid
 
+from contextlib import closing
 from datetime import datetime, timezone
 
 from config import LOG_DIR
@@ -71,5 +73,29 @@ class PipelineRun:
                     default=str
                 ) + "\n"
             )
+
+        with closing(sqlite3.connect(LOG_DIR / "pipeline_runs.sqlite3")) as db:
+            with db:
+                db.execute("""
+                    CREATE TABLE IF NOT EXISTS pipeline_run_log (
+                        run_id TEXT PRIMARY KEY,
+                        started_at_utc TEXT NOT NULL,
+                        ended_at_utc TEXT NOT NULL,
+                        fact_rows INTEGER CHECK (fact_rows >= 0),
+                        status TEXT NOT NULL CHECK (status IN ('SUCCESS', 'FAILED'))
+                    )
+                """)
+                db.execute("""
+                    INSERT INTO pipeline_run_log
+                        (run_id, started_at_utc, ended_at_utc, fact_rows, status)
+                    VALUES (?, ?, ?, ?, ?)
+                    ON CONFLICT(run_id) DO UPDATE SET
+                        ended_at_utc = excluded.ended_at_utc,
+                        fact_rows = excluded.fact_rows,
+                        status = excluded.status
+                """, (
+                    self.run_id, record["started_at_utc"], record["ended_at_utc"],
+                    self.metrics.get("fact_rows"), status
+                ))
 
         return record

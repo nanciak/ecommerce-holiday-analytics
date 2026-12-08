@@ -1,0 +1,56 @@
+name: Daily data pipeline
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily-pipeline.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: daily-data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Restore the prior run-log database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p logs
+          run_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pipeline-run-log&per_page=100" \
+            --jq '.artifacts[] | select(.expired == false) | .workflow_run.id' | sed -n '1p')
+          if [[ -n "$run_id" ]]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name pipeline-run-log --dir logs
+            test -s logs/pipeline_runs.sqlite3
+          fi
+      - name: Refresh source data and run the full pipeline
+        id: pipeline
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python run_pipeline.py
+      - name: Preserve the SQLite run log
+        if: ${{ always() && steps.pipeline.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-run-log
+          path: logs/pipeline_runs.sqlite3
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
